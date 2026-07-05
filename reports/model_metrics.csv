@@ -1,0 +1,2 @@
+r2_score,mae,mse,training_rows,testing_rows,total_rows
+0.9808,0.0177,0.0005,152,39,191

@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div class="hero-copy">
+    <p class="eyebrow">Healthcare and human development analytics</p>
+    <h1>Human Development Index Predictor</h1>
+    <p>
+      Predict a country's Human Development Index score from life expectancy,
+      educational attainment, expected schooling, and Gross National Income per capita.
+    </p>
+    <div class="hero-actions">
+      <a class="button primary" href="{{ url_for('predict') }}">Start Prediction</a>
+      <a class="button secondary" href="{{ url_for('visualizations') }}">View EDA Charts</a>
+    </div>
+  </div>
+  <div class="score-panel">
+    <span class="panel-label">Model Snapshot</span>
+    <strong>{{ metrics.r2_score }}</strong>
+    <span>R-squared score</span>
+    <div class="mini-grid">
+      <div><b>{{ metrics.training_rows }}</b><small>Train rows</small></div>
+      <div><b>{{ metrics.testing_rows }}</b><small>Test rows</small></div>
+      <div><b>{{ metrics.total_rows }}</b><small>Clean rows</small></div>
+    </div>
+  </div>
+</section>
+
+<section class="content-band">
+  <div class="section-heading">
+    <p class="eyebrow">Project Workflow</p>
+    <h2>End-to-end machine learning implementation</h2>
+  </div>
+  <div class="workflow">
+    <article>
+      <span>01</span>
+      <h3>Dataset Understanding</h3>
+      <p>Uses the local HDI dataset with country, health, education, income, and HDI score indicators.</p>
+    </article>
+    <article>
+      <span>02</span>
+      <h3>Preprocessing</h3>
+      <p>Numeric columns are cleaned, missing feature values are filled with mean imputation, and the data is split for testing.</p>
+    </article>
+    <article>
+      <span>03</span>
+      <h3>Model Training</h3>
+      <p>A Linear Regression model predicts HDI score and reports R-squared, MAE, and MSE performance metrics.</p>
+    </article>
+    <article>
+      <span>04</span>
+      <h3>Flask Deployment</h3>
+      <p>The serialized pickle model powers an interactive prediction form and reusable visualization dashboard.</p>
+    </article>
+  </div>
+</section>
+
+<section class="scenarios">
+  <div class="section-heading">
+    <p class="eyebrow">Use Cases</p>
+    <h2>Scenarios supported by the app</h2>
+  </div>
+  <div class="scenario-grid">
+    <article>
+      <h3>Very High Development</h3>
+      <p>Strong health, education, and income indicators produce a Very High HDI prediction.</p>
+    </article>
+    <article>
+      <h3>Emerging Economy Gaps</h3>
+      <p>Moderate inputs can reveal where education, healthcare, or income improvements may raise HDI outcomes.</p>
+    </article>
+    <article>
+      <h3>Intervention Priority</h3>
+      <p>Lower indicators highlight countries that may need targeted development support and policy investment.</p>
+    </article>
+  </div>
+</section>
+{% endblock %}

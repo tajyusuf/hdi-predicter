@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-title">
+  <p class="eyebrow">Exploratory Data Analysis</p>
+  <h1>HDI Dataset Visualizations</h1>
+  <p>Matplotlib and Seaborn charts generated from the cleaned 2021 HDI training data.</p>
+</section>
+
+<section class="chart-grid">
+  {% for chart in charts %}
+  <article class="chart-card">
+    <img src="{{ url_for('static', filename='images/' ~ chart.file) }}" alt="{{ chart.title }}">
+    <div>
+      <h2>{{ chart.title }}</h2>
+      <p>{{ chart.description }}</p>
+    </div>
+  </article>
+  {% endfor %}
+</section>
+{% endblock %}

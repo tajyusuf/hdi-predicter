@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-title">
+  <p class="eyebrow">Prediction Interface</p>
+  <h1>Enter Development Indicators</h1>
+  <p>Use 2021-style country indicators or enter your own values to estimate HDI score and category.</p>
+</section>
+
+<section class="predict-layout">
+  <form class="predict-form" method="post">
+    <label>
+      Life Expectancy at Birth
+      <input type="number" step="0.01" min="35" max="90" name="life_expectancy" required value="{{ form_values.get('life_expectancy', 75) }}">
+    </label>
+    <label>
+      Expected Years of Schooling
+      <input type="number" step="0.01" min="0" max="25" name="expected_schooling" required value="{{ form_values.get('expected_schooling', 14) }}">
+    </label>
+    <label>
+      Mean Years of Schooling
+      <input type="number" step="0.01" min="0" max="18" name="mean_schooling" required value="{{ form_values.get('mean_schooling', 10) }}">
+    </label>
+    <label>
+      GNI Per Capita
+      <input type="number" step="0.01" min="100" max="150000" name="gni_per_capita" required value="{{ form_values.get('gni_per_capita', 20000) }}">
+    </label>
+    <button class="button primary full" type="submit">Predict HDI</button>
+  </form>
+
+  <aside class="result-panel">
+    {% if prediction %}
+      <span class="panel-label">Predicted Result</span>
+      <strong>{{ prediction.score }}</strong>
+      <p class="badge">{{ prediction.category }} Human Development</p>
+      <p>
+        The model estimates this HDI score using a Linear Regression model trained on life expectancy,
+        schooling, and GNI per capita indicators.
+      </p>
+    {% else %}
+      <span class="panel-label">Ready</span>
+      <strong>0.000-1.000</strong>
+      <p class="badge muted">Awaiting inputs</p>
+      <p>Fill the form to classify the country as Low, Medium, High, or Very High human development.</p>
+    {% endif %}
+    <div class="metric-row">
+      <span>R-squared</span>
+      <b>{{ metrics.r2_score }}</b>
+    </div>
+    <div class="metric-row">
+      <span>Mean Absolute Error</span>
+      <b>{{ metrics.mae }}</b>
+    </div>
+  </aside>
+</section>
+
+<section class="country-samples">
+  <div class="section-heading">
+    <p class="eyebrow">Dataset Reference</p>
+    <h2>Sample country indicators</h2>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Country</th>
+          <th>Group</th>
+          <th>HDI</th>
+          <th>Life</th>
+          <th>Expected Schooling</th>
+          <th>Mean Schooling</th>
+          <th>GNI</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in countries[:12] %}
+        <tr>
+          <td>{{ row.Country }}</td>
+          <td>{{ row["Human Development Groups"] }}</td>
+          <td>{{ "%.3f"|format(row["Human Development Index (2021)"]) }}</td>
+          <td>{{ "%.1f"|format(row["Life Expectancy at Birth (2021)"]) }}</td>
+          <td>{{ "%.1f"|format(row["Expected Years of Schooling (2021)"]) }}</td>
+          <td>{{ "%.1f"|format(row["Mean Years of Schooling (2021)"]) }}</td>
+          <td>{{ "${:,.0f}".format(row["Gross National Income Per Capita (2021)"]) }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}
